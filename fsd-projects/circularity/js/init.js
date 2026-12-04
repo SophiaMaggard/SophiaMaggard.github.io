@@ -69,14 +69,13 @@ var init = function (window) {
       // game.checkCirclePosition(circles[2])
       // game.checkCirclePosition(circles[3])
       // game.checkCirclePosition(circles[4])
-      
 
       // TODO 8 / TODO 9 : Iterate over the array
       for (var i = 0; i < circles.length; i++) {
         physikz.updatePosition(circles[i]);
         game.checkCirclePosition(circles[i]);
       }
-      Gameification.update();
+      Gamification.update();
     }
     /* 
         This Function should check the position of a circle that is passed to the 
@@ -90,7 +89,7 @@ var init = function (window) {
       var bottomEdge = circle.y + circle.radius;
       // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
       if (rightEdge > canvas.width) {
-        circle.x = - circle.radius;
+        circle.x = -circle.radius;
       }
 
       // TODO 6 : YOUR CODE STARTS HERE //////////////////////
