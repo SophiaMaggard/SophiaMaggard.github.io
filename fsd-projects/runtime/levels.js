@@ -2,12 +2,17 @@
 // TODOs 7, 11, and 12 will require changes to this section
 const LEVELS = [
   {
-    name: "Level 1",
-    speed: 2,
+    name: "HELP",
+    speed: 4,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1800, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1500, y: groundY },
       { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
+      { type: "enemy", kind: "bug", x: 1700, y: groundY },
+      { type: "enemy", kind: "bug", x: 1550, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 40, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x:50, y: groundY - 40 },
       {
         type: "platform",
         kind: "basicPlatform",

@@ -1,34 +1,60 @@
 function moveScenery() {
   // TODO 2: Move background scenery based on current level speed
-  for(var i = 0; i < scenery.building.instances.length; i++){
+  for (var i = 0; i < scenery.building.instances.length; i++) {
     var buildingInstance = scenery.building.instances[i];
-    buildingInstance.x += buildingInstance.speedX + currentLevel.speed
-    if(buildingInstance.x + buildingInstance.width <= 0){
-       buildingInstance.x = scenery.building.loopWidth;
+    buildingInstance.x += buildingInstance.speedX - currentLevel.speed;
+    if (buildingInstance.x + buildingInstance.width < 0) {
+      buildingInstance.x = scenery.building.loopWidth;
     }
   }
-}for(var i = 0; i < scenery.lamp.instances.length; i++){
+  for (var i = 0; i < scenery.lamp.instances.length; i++) {
     var lampInstance = scenery.lamp.instances[i];
-    lampInstance.x += lampInstance.speedX + currentLevel.speed
-    if(lampInstance.x + lampInstance.width <= 0){
-       lampInstance.x = scenery.lamp.loopWidth;
+    lampInstance.x += lampInstance.speedX - currentLevel.speed;
+    if (lampInstance.x + lampInstance.width < 0) {
+      lampInstance.x = scenery.lamp.loopWidth;
     }
   }
+}
 
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
+  for (var i = 0; i < currentLevel.gameObejects.length; i++) {
+    var currentObjects = currentLevel.gameObjects[i];
+    create[currentObject];
+  }
 }
 
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
+  if (objtype === "obstacle") {
+    makeObstacle(obj);
+  } else if (obj.type === "enemy") {
+    makeEnemy(obj);
+  } else if (obj.type === "powerup") {
+    makePowerup(obj);
+  } else if (obj.type === "goal") {
+    makeGoal(obj);
+  } else if (obj.type === "platform") {
+    makePlatform(obj);
+  }
 }
 
 function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
+  var filtered = [];
+  for (var i = 0; i < gameObjects.length; i++) {
+    if ((gameObjects[i], type === type)) {
+      filtered.push(gameObjects[i]);
+    }
+  }
 }
 
 function moveGameObjects(objectList) {
   // TODO 6: Move all game objects of a single type based on speeds
+}
+for (var i = 0; i < objectList.length; i++) {
+  var currentObject = objectList[i];
+  currentObject.x += currentObject.speedX - currentLevel.speed;
 }
 
 function handleProjectileCollisions() {
