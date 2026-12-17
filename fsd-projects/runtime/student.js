@@ -19,14 +19,14 @@ function moveScenery() {
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
   for (var i = 0; i < currentLevel.gameObejects.length; i++) {
-    var currentObjects = currentLevel.gameObjects[i];
+    var currentObject = currentLevel.gameObjects[i];
     create[currentObject];
   }
 }
 
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
-  if (objtype === "obstacle") {
+  if (obj.type === "obstacle") {
     makeObstacle(obj);
   } else if (obj.type === "enemy") {
     makeEnemy(obj);
@@ -43,9 +43,11 @@ function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var filtered = [];
   for (var i = 0; i < gameObjects.length; i++) {
-    if ((gameObjects[i], type === type)) {
-      filtered.push(gameObjects[i]);
+    var currentObject = gameObjects[i]
+    if (currentObject.type === type) {
+      filtered.push(currentObject);
     }
+    return filtered
   }
 }
 
@@ -56,6 +58,7 @@ for (var i = 0; i < objectList.length; i++) {
   var currentObject = objectList[i];
   currentObject.x += currentObject.speedX - currentLevel.speed;
 }
+
 
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
