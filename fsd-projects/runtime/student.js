@@ -18,7 +18,7 @@ function moveScenery() {
 
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
-  for (var i = 0; i < currentLevel.gameObejects.length; i++) {
+  for (var i = 0; i < currentLevel.gameObjects.length; i++) {
     var currentObject = currentLevel.gameObjects[i];
     create[currentObject];
   }
@@ -43,31 +43,56 @@ function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
   var filtered = [];
   for (var i = 0; i < gameObjects.length; i++) {
-    var currentObject = gameObjects[i]
+    var currentObject = gameObjects[i];
     if (currentObject.type === type) {
       filtered.push(currentObject);
     }
-    return filtered
+    return filtered;
   }
 }
 
 function moveGameObjects(objectList) {
   // TODO 6: Move all game objects of a single type based on speeds
-}
-for (var i = 0; i < objectList.length; i++) {
-  var currentObject = objectList[i];
-  currentObject.x += currentObject.speedX - currentLevel.speed;
-}
 
+  for (var i = 0; i < objectList.length; i++) {
+    var currentObject = objectList[i];
+    currentObject.x += currentObject.speedX - currentLevel.speed;
+  }
+}
 
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
+    for (var j = 0; j < handleProjectileCollisions.length; j++) {
+      var currentProjectile = projectiles[j];
+      if (
+        isCollidingWithProjectile(currentObject, currentProjectile) === true
+      ) {
+        handleProjectileObjectCollision(j, i);
+      }
+    }
+  }
 }
 
 function handleHallebotGenericCollisions() {
   // TODO 9: Handle collisions between Hallebot and game objects
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
+    if (currentObject.type !== "platform") {
+      if (isGenericCollision(currentObject) === true) {
+        handleHallebotGenericCollisions(i);
+      }
+    }
+  }
 }
 
 function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen
+  currentLevelIndex++;
+  currentLevel = LEVELS[currentLevelIndex];
+  gameObjects = [];
+  if (currentLevelIndex >= LEVELS.length) {
+    player.winConditionMet = true;
+  } else generateLevel();
 }
